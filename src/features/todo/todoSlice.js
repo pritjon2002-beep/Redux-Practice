@@ -18,9 +18,15 @@ export const todoSlice = createSlice({
     },
 
     deleteTodo: (action, state) => {
-      state.todos.filter((todo) => todo.id !== action.payload);
+      state.todos = state.todos.filter((todo) => todo.id !== action.payload);
     },
 
-    markAsDone: (action, state) => {},
+    markAsDone: (action, state) => {
+      state.todos.map((todo) => {
+        if (todo.id === action.payload) {
+          todo.isDone = true;
+        }
+      });
+    },
   },
 });
