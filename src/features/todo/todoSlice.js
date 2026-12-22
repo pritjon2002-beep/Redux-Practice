@@ -9,6 +9,8 @@ export const todoSlice = createSlice({
   initialState,
   reducers: {
     addTodo: (state, action) => {
+      const task = action.payload?.trim();
+      if (!task) return;
       const newTodo = {
         id: nanoid(),
         task: action.payload,
