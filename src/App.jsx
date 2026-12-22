@@ -6,8 +6,9 @@ import Todo from "./components/Todo";
 function App() {
   return (
     <>
-      <Provider store={store}></Provider>
-      <Todo />
+      <Provider store={store}>
+        <Todo />
+      </Provider>
     </>
   );
 }
