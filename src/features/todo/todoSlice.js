@@ -8,7 +8,7 @@ export const todoSlice = createSlice({
   name: "todo",
   initialState,
   reducers: {
-    addTodo: (action, state) => {
+    addTodo: (state, action) => {
       const newTodo = {
         id: nanoid(),
         task: action.payload,
@@ -17,11 +17,11 @@ export const todoSlice = createSlice({
       state.todos.push(newTodo);
     },
 
-    deleteTodo: (action, state) => {
+    deleteTodo: (state, action) => {
       state.todos = state.todos.filter((todo) => todo.id !== action.payload);
     },
 
-    markAsDone: (action, state) => {
+    markAsDone: (state, action) => {
       state.todos.map((todo) => {
         if (todo.id === action.payload) {
           todo.isDone = true;
