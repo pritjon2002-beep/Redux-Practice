@@ -1,4 +1,4 @@
-import { deleteTodo } from "../features/todo/todoSlice";
+import { deleteTodo, markAsDone } from "../features/todo/todoSlice";
 import AddForm from "./AddForm";
 import { useDispatch, useSelector } from "react-redux";
 export default function Todo() {
@@ -10,6 +10,10 @@ export default function Todo() {
     dispatch(deleteTodo(id));
   };
 
+  const markDone = (id) => {
+    dispatch(markAsDone(id));
+  };
+
   return (
     <>
       <AddForm />
@@ -18,9 +22,17 @@ export default function Todo() {
         {todos.map((todo) => {
           return (
             <li key={todo.id}>
-              {todo.task}
+              <span
+                style={{
+                  textDecoration: todo.isDone ? "line-through" : "none",
+                  color: todo.isDone ? "green" : "inherit",
+                }}
+              >
+                {" "}
+                {todo.task}{" "}
+              </span>
               <button onClick={() => delTodo(todo.id)}>Delete Todo</button>
-              <button>MarkDone</button>{" "}
+              <button onClick={() => markDone(todo.id)}>MarkDone</button>{" "}
             </li>
           );
         })}
