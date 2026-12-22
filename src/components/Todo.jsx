@@ -9,9 +9,16 @@ export default function Todo() {
     <>
       <AddForm />
       <h1>Your Todos :-</h1>
-      <span>Task:</span>
-      <button>Delete Todo</button>
-      <button>markAsDone</button>
+      <ul>
+        {todos.map((todo) => {
+          return (
+            <li key={todo.id}>
+              {todo.task} <button>Delete Todo</button>{" "}
+              <button>MarkDone</button>{" "}
+            </li>
+          );
+        })}
+      </ul>
     </>
   );
 }
